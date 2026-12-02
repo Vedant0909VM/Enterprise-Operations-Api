@@ -1,0 +1,51 @@
+# Enterprise Operations API
+
+A modular RESTful backend built with **FastAPI**, **SQLAlchemy ORM**, and **MySQL** to manage internal enterprise operations across departments, employees, projects, and operational tasks.
+
+## Key Features
+- **Modular Architecture:** Separated into configuration, database session management, ORM models, Pydantic v2 validation schemas, JWT security dependencies, and domain-specific routers.
+- **Relational Database (3NF):** Normalized MySQL schema linking `departments`, `employees`, `projects`, and `tasks` with foreign key constraints and cascade rules.
+- **JWT Authentication & RBAC:** OAuth2 password flow with `bcrypt` password hashing and role-based access control (`admin` vs. `employee`).
+- **Operational Analytics:** Real-time summary endpoint (`GET /api/v1/tasks/overview`) computing active projects, high-priority pending tasks, and task completion rates.
+- **Automated Testing:** Pytest suite verifying authentication guards and end-to-end CRUD workflows.
+
+## Tech Stack
+- **Backend:** Python 3.12, FastAPI, Uvicorn, Pydantic v2
+- **Database:** MySQL, SQLAlchemy, PyMySQL
+- **Security:** Python-JOSE (JWT), Passlib (Bcrypt)
+- **Testing & VCS:** Pytest, HTTPX, Git, GitHub
+
+## Database Schema (ER Model)
+The relational schema is defined in [`sql/schema.sql`](sql/schema.sql):
+- **Departments (`1`) → Employees (`N`)**
+- **Departments (`1`) → Projects (`N`)**
+- **Projects (`1`) → Tasks (`N`)**
+- **Employees (`1`) → Tasks (`N`)**
+
+![ER Diagram](docs/er_diagram.png)
+
+## API Endpoints (`/api/v1`)
+
+| Module | Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| **Health** | `GET` | `/` | Public | Service health check |
+| **Auth** | `POST` | `/api/v1/auth/register` | Public | Register a new employee |
+| **Auth** | `POST` | `/api/v1/auth/login` | Public | Authenticate and receive JWT token |
+| **Auth** | `GET` | `/api/v1/auth/me` | Authenticated | Get current logged-in employee profile |
+| **Departments** | `POST` | `/api/v1/departments/` | Admin | Create a new department |
+| **Departments** | `GET` | `/api/v1/departments/` | Authenticated | List all departments |
+| **Employees** | `GET` | `/api/v1/employees/` | Authenticated | List employees (filter by `department_id`) |
+| **Employees** | `PATCH` | `/api/v1/employees/{id}` | Admin | Update employee role, status, or department |
+| **Projects** | `POST` | `/api/v1/projects/` | Admin | Create a new enterprise project |
+| **Projects** | `GET` | `/api/v1/projects/` | Authenticated | List projects (filter by `status_filter`) |
+| **Tasks** | `POST` | `/api/v1/tasks/` | Authenticated | Create and assign an operational task |
+| **Tasks** | `GET` | `/api/v1/tasks/` | Authenticated | Filter tasks by `status_filter`, `priority`, or `project_id` |
+| **Tasks** | `PATCH` | `/api/v1/tasks/{id}` | Authenticated | Update task status, priority, or assignee |
+| **Analytics** | `GET` | `/api/v1/tasks/overview` | Authenticated | Get enterprise task completion & workload metrics |
+
+## Local Setup & Execution
+
+1. **Clone the repository**
+   ```bash
+   git clone [https://github.com/Vedant0909VM/Enterprise-Operations-Api.git](https://github.com/Vedant0909VM/Enterprise-Operations-Api.git)
+   cd enterprise-operations-api
