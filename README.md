@@ -15,14 +15,12 @@ A modular RESTful backend built with **FastAPI**, **SQLAlchemy ORM**, and **MySQ
 - **Security:** Python-JOSE (JWT), Passlib (Bcrypt)
 - **Testing & VCS:** Pytest, HTTPX, Git, GitHub
 
-## Database Schema (ER Model)
+## Database Schema (3NF)
 The relational schema is defined in [`sql/schema.sql`](sql/schema.sql):
 - **Departments (`1`) → Employees (`N`)**
 - **Departments (`1`) → Projects (`N`)**
 - **Projects (`1`) → Tasks (`N`)**
 - **Employees (`1`) → Tasks (`N`)**
-
-![ER Diagram](docs/er_diagram.png)
 
 ## API Endpoints (`/api/v1`)
 
@@ -48,4 +46,49 @@ The relational schema is defined in [`sql/schema.sql`](sql/schema.sql):
 1. **Clone the repository**
    ```bash
    git clone [https://github.com/Vedant0909VM/Enterprise-Operations-Api.git](https://github.com/Vedant0909VM/Enterprise-Operations-Api.git)
-   cd enterprise-operations-api
+   cd Enterprise-Operations-Api
+   ```
+
+2. **Create and activate a virtual environment**
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+
+3. **Configure environment variables**
+   Copy `.env.example` to `.env` and update your MySQL credentials:
+   ```env
+   DATABASE_URL=mysql+pymysql://ops_admin:OpsPass2026@localhost:3306/enterprise_ops_db
+   SECRET_KEY=your_secret_key
+   ALGORITHM=HS256
+   ACCESS_TOKEN_EXPIRE_MINUTES=60
+   ```
+
+4. **Initialize MySQL database**
+   Execute [`sql/schema.sql`](sql/schema.sql) in MySQL Workbench or MySQL CLI.
+
+5. **Run the API server**
+   ```powershell
+   uvicorn app.main:app --reload --reload-dir app
+   ```
+   Access interactive Swagger UI at `http://127.0.0.1:8000/docs`.
+
+6. **Run automated tests**
+   ```powershell
+   pytest -v
+   ```
+
+## Architecture & Verification Screenshots
+
+### 1. Relational Database Schema (ER Diagram)
+![ER Diagram](docs/er_diagram.png)
+
+### 2. JWT Authentication (`POST /api/v1/auth/login`)
+![JWT Authentication](docs/swagger_auth.png)
+
+### 3. Relational Resource Creation (`201 Created`)
+![Resource Creation](docs/swagger_crud.png)
+
+### 4. Operational Analytics Overview (`GET /api/v1/tasks/overview`)
+![Operations Overview](docs/swagger_overview.png)
