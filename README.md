@@ -1,5 +1,12 @@
 # Enterprise Operations API
 
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?logo=fastapi&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-3NF%20Schema-E67E22?logo=mysql&logoColor=white)
+![JWT Auth](https://img.shields.io/badge/JWT-RBAC%20Secured-000000?logo=jsonwebtokens&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-3%20Passed-0A9EDC?logo=pytest&logoColor=white)
+![Swagger UI](https://img.shields.io/badge/Swagger%20UI-Verified-85EA2D?logo=swagger&logoColor=black)
+
 A modular RESTful backend built with **FastAPI**, **SQLAlchemy ORM**, and **MySQL** to manage internal enterprise operations across departments, employees, projects, and operational tasks.
 
 ## Key Features
