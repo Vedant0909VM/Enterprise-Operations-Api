@@ -1,0 +1,19 @@
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables (NEVER commit real secrets)
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing & IDE
+.pytest_cache/
+.vscode/
+.idea/
+.pytest_cache/
+
+.pytest_cache/
